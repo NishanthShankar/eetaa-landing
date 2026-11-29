@@ -1,5 +1,6 @@
 ---
 const email = 'nishanth@eetaa.tech';
+const emailGayathri = 'gayathri@eetaa.tech';
 const address = {
   line1: '1111B S Governors Ave # 97523',
   line2: 'Dover, DE 19904',
@@ -89,27 +90,22 @@ const jsonLd = JSON.stringify({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {/* RSNA 2026: the printed trifold and banner QRs point at eetaa.tech/?utm_source=rsna2026&...
-        Send those (and only those) to the enquiry page, keeping every parameter. */}
-    <script is:inline>
-      if (location.pathname === '/' && /[?&]utm_source=rsna2026(&|$)/.test(location.search)) {
-        location.replace('/enquire-rsna-2026/' + location.search + location.hash);
-      }
-    </script>
+    {/* Hidden while the RSNA 2026 enquiry page is the home page: not linked, not indexed. */}
+    <meta name="robots" content="noindex" />
     <title>Eetaa, Inc. - Software and AI for radiology</title>
     <meta
       name="description"
       content="Eetaa, Inc. builds software that makes teams efficient - Skia for radiology workflow coordination and report QA, RadMyk for on-device dictation - and helps organizations put AI to work."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href="https://eetaa.tech/" />
+    <link rel="canonical" href="https://eetaa.tech/home/" />
     <meta property="og:title" content="Eetaa, Inc. - Software and AI for radiology" />
     <meta
       property="og:description"
       content="Eetaa, Inc. builds software that makes teams efficient - Skia for radiology workflow coordination and report QA, RadMyk for on-device dictation - and helps organizations put AI to work."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://eetaa.tech/" />
+    <meta property="og:url" content="https://eetaa.tech/home/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -123,7 +119,7 @@ const jsonLd = JSON.stringify({
     <div class="rule-top"></div>
 
     <header class="shell nav">
-      <a class="wordmark" href="/">Eetaa<span class="wordmark-dot">.</span></a>
+      <a class="wordmark" href="/home/">Eetaa<span class="wordmark-dot">.</span></a>
       <nav class="nav-links" aria-label="Main">
         <a href="#products">Products</a>
         <a href="#services">Services</a>
@@ -230,7 +226,10 @@ const jsonLd = JSON.stringify({
             Working on something in radiology &mdash; or a workflow that AI should
             already be part of? <em>Write to us.</em>
           </p>
-          <a class="contact-email" href={`mailto:${email}`}>{email}</a>
+          <div class="contact-emails">
+            <a class="contact-email" href={`mailto:${email}`}>{email}</a>
+            <a class="contact-email" href={`mailto:${emailGayathri}`}>{emailGayathri}</a>
+          </div>
           <address class="mono">
             Eetaa, Inc.<br />
             {address.line1}<br />
@@ -641,9 +640,16 @@ const jsonLd = JSON.stringify({
         color: var(--accent);
       }
 
+      .contact-emails {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        margin-top: 34px;
+      }
+
       .contact-email {
         display: inline-block;
-        margin-top: 34px;
         font-family: var(--mono);
         font-size: clamp(1rem, 2.4vw, 1.4rem);
         color: var(--ink);
