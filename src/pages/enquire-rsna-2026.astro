@@ -65,6 +65,13 @@ const products = [
     points: ['Every member verified by hand', 'Private by design', 'No advertisers'],
   },
 ];
+// Shown at the end of the page. Photos come later; initials stand in for now.
+const people = [
+  { initials: 'GP', name: 'Dr Gayathri Priyadharshinee', role: 'Founder · CMO · Radiologist', line: 'Building technology for the business of radiology.' },
+  { initials: 'NS', name: 'Nishanth Shankar', role: 'Founder · CTO · Engineer', line: 'Building software that gives radiology its time back.' },
+];
+// index.astro renders this page at / during RSNA and passes `home`.
+const { home = false } = Astro.props;
 const title = 'Tell us your worst workflow · Eetaa at RSNA 2026';
 const description = 'Eetaa fixes complex radiology workflows. Tell us yours, or ask about SkiaQA, SkiaManager, RadMyk, Spotters Academy, SpottersTele and OnlyRads. RSNA 2026, Booth 6532.';
 ---
@@ -76,7 +83,7 @@ const description = 'Eetaa fixes complex radiology workflows. Tell us yours, or 
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="noindex" />
+    {home ? <link rel="canonical" href="https://eetaa.tech/" /> : <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#f4f1e9" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -135,6 +142,22 @@ const description = 'Eetaa fixes complex radiology workflows. Tell us yours, or 
           <h2>Don't see your problem here?</h2>
           <p>Good. That's the one we want. Tell us where your day slows down and we'll show you how we'd fix it.</p>
           <button class="btn btn--main" type="button" data-enquire={OWN} data-ev="last_fix">Fix my workflow <span aria-hidden="true">→</span></button>
+        </section>
+
+        <section class="who" aria-labelledby="who-title">
+          <h2 id="who-title">Who we are</h2>
+          <ul class="people">
+            {people.map((p) => (
+              <li class="person">
+                <span class="person__pic" aria-hidden="true">{p.initials}</span>
+                <div>
+                  <h3>{p.name}</h3>
+                  <p class="person__role">{p.role}</p>
+                  <p class="person__line">{p.line}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
 
@@ -289,6 +312,15 @@ const description = 'Eetaa fixes complex radiology workflows. Tell us yours, or 
       .last h2 { margin: 0; font: 500 28px/1.08 var(--serif); letter-spacing: -0.02em; }
       .last p { margin: 10px 0 0; color: #c5d6d7; }
       .last .btn--main { background: var(--gold-light); color: var(--ink); box-shadow: none; }
+
+      .who { margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--line); }
+      .who h2 { margin: 0; font: 500 28px/1.08 var(--serif); letter-spacing: -0.02em; }
+      .people { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+      .person { display: flex; align-items: flex-start; gap: 14px; padding: 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); }
+      .person__pic { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--gold-light); font: 500 20px var(--serif); letter-spacing: 0.02em; }
+      .person h3 { margin: 2px 0 0; font: 600 20px/1.15 var(--serif); letter-spacing: -0.01em; }
+      .person__role { margin: 6px 0 0; font: 400 11.5px/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); }
+      .person__line { margin: 8px 0 0; font-size: 16px; line-height: 1.4; color: var(--soft); }
       .foot { margin-top: 22px; font-size: 13px; line-height: 1.6; color: var(--soft); text-align: center; }
       .foot p { margin: 0; }
 
@@ -365,6 +397,9 @@ const description = 'Eetaa fixes complex radiology workflows. Tell us yours, or 
         .page__extra { justify-content: flex-start; }
         .last { padding: 40px; text-align: center; }
         .last .btn--main { width: auto; display: inline-flex; padding: 0 28px; }
+        .who { margin-top: 48px; padding-top: 36px; }
+        .people { grid-template-columns: 1fr 1fr; gap: 16px; }
+        .person { padding: 22px; }
         .sheet { align-items: center; }
         .sheet__panel { border-radius: 22px; padding: 26px; }
       }
