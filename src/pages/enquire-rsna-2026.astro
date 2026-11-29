@@ -170,12 +170,12 @@ const description = 'Eetaa fixes complex radiology workflows. Tell us yours, or 
             <input class="in" name="organization" autocomplete="organization" placeholder="Where you work (hospital or practice)" aria-label="Where you work (hospital or practice)" required maxlength="200" />
             <fieldset class="prep">
               <legend>Optional, but it helps us come prepared</legend>
-              <select class="in" name="volume" aria-label="Studies read per day">
-                <option value="">Studies per day</option>
-                <option>Under 100</option>
-                <option>100 to 500</option>
-                <option>500 to 2,000</option>
-                <option>Over 2,000</option>
+              <select class="in" name="volume" aria-label="Studies read per month">
+                <option value="">Studies per month</option>
+                <option>Under 3,000</option>
+                <option>3,000 to 15,000</option>
+                <option>15,000 to 60,000</option>
+                <option>Over 60,000</option>
               </select>
               <input class="in" name="pacs" placeholder="PACS you use now" aria-label="PACS you use now" maxlength="120" />
             </fieldset>
@@ -482,7 +482,7 @@ const description = 'Eetaa fixes complex radiology workflows. Tell us yours, or 
             name: name,
             'work email': email,
             'works at': f.organization.value.trim(),
-            'studies per day': f.volume.value || '(not given)',
+            'studies per month': f.volume.value || '(not given)',
             'pacs in use': f.pacs.value.trim() || '(not given)',
             'found us via': utm.utm_source ? 'QR / link (see utm)' : (f.found.value || '(not given)'),
             'utm source': utm.utm_source || '(none)',
