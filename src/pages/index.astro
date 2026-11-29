@@ -89,6 +89,13 @@ const jsonLd = JSON.stringify({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* RSNA 2026: the printed trifold and banner QRs point at eetaa.tech/?utm_source=rsna2026&...
+        Send those (and only those) to the enquiry page, keeping every parameter. */}
+    <script is:inline>
+      if (location.pathname === '/' && /[?&]utm_source=rsna2026(&|$)/.test(location.search)) {
+        location.replace('/enquire-rsna-2026/' + location.search + location.hash);
+      }
+    </script>
     <title>Eetaa, Inc. - Software and AI for radiology</title>
     <meta
       name="description"
