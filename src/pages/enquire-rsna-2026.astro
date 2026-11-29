@@ -155,7 +155,18 @@ const description = 'Eetaa fixes complex radiology workflows. Tell us yours, or 
             <textarea class="in" name="notes" rows="3" maxlength="2000" placeholder="What's slow, manual or painful? A sentence is enough." aria-label="Notes"></textarea>
             <input class="in" name="name" autocomplete="name" placeholder="Full name" aria-label="Full name" required maxlength="120" />
             <input class="in" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="Work email" aria-label="Work email" required maxlength="200" />
-            <input class="in" name="organization" autocomplete="organization" placeholder="Hospital or practice (optional)" aria-label="Hospital or practice (optional)" maxlength="200" />
+            <input class="in" name="organization" autocomplete="organization" placeholder="Where you work (hospital or practice)" aria-label="Where you work (hospital or practice)" required maxlength="200" />
+            <fieldset class="prep">
+              <legend>Optional, but it helps us come prepared</legend>
+              <select class="in" name="volume" aria-label="Studies read per day">
+                <option value="">Studies per day</option>
+                <option>Under 100</option>
+                <option>100 to 500</option>
+                <option>500 to 2,000</option>
+                <option>Over 2,000</option>
+              </select>
+              <input class="in" name="pacs" placeholder="PACS you use now" aria-label="PACS you use now" maxlength="120" />
+            </fieldset>
             <select class="in" name="found" aria-label="Where did you find us?" data-found hidden>
               <option value="">Where did you find us?</option>
               <option>At the RSNA booth</option>
@@ -275,6 +286,11 @@ const description = 'Eetaa fixes complex radiology workflows. Tell us yours, or 
       .in::placeholder { color: var(--soft); }
       .in:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
       select.in[hidden] { display: none; }
+      select.in { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--soft) 50%), linear-gradient(135deg, var(--soft) 50%, transparent 50%);
+        background-position: calc(100% - 20px) 55%, calc(100% - 14px) 55%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 36px; }
+      .prep { border: 0; margin: 4px 0 0; padding: 0; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .prep legend { padding: 0; margin-bottom: 6px; font: 400 12px var(--mono); letter-spacing: 0.04em; color: var(--soft); }
+      @media (max-width: 360px) { .prep { grid-template-columns: 1fr; } }
       .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
       .error { margin: 0; font-size: 15px; color: var(--bad); }
       .form .btn--main { margin-top: 2px; }
@@ -332,10 +348,10 @@ const description = 'Eetaa fixes complex radiology workflows. Tell us yours, or 
         var f = form.elements;
         try {
           var d = JSON.parse(localStorage.getItem(DRAFT) || 'null');
-          if (d) ['name', 'email', 'organization', 'notes'].forEach(function (k) { if (d[k]) f[k].value = d[k]; });
+          if (d) ['name', 'email', 'organization', 'notes', 'volume', 'pacs'].forEach(function (k) { if (d[k]) f[k].value = d[k]; });
         } catch (e) {}
         form.addEventListener('input', function () {
-          try { localStorage.setItem(DRAFT, JSON.stringify({ name: f.name.value, email: f.email.value, organization: f.organization.value, notes: f.notes.value })); } catch (e) {}
+          try { localStorage.setItem(DRAFT, JSON.stringify({ name: f.name.value, email: f.email.value, organization: f.organization.value, notes: f.notes.value, volume: f.volume.value, pacs: f.pacs.value })); } catch (e) {}
         });
 
         function picked() { return $$('input[name=about]:checked').map(function (i) { return i.value; }); }
@@ -404,6 +420,7 @@ const description = 'Eetaa fixes complex radiology workflows. Tell us yours, or 
           if (!about.length) return fail('Pick what you want to ask about. Your own workflow counts.');
           if (name.length < 2) return fail('Please add your name.');
           if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("That email doesn't look right. Please check it.");
+          if (f.organization.value.trim().length < 2) return fail('Please tell us where you work.');
           try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e2) {}
           // Shown in Zelfred exactly as sent, in this order.
           send({
@@ -412,7 +429,9 @@ const description = 'Eetaa fixes complex radiology workflows. Tell us yours, or 
             notes: f.notes.value.trim() || '(none)',
             name: name,
             'work email': email,
-            'hospital or practice': f.organization.value.trim() || '(not given)',
+            'works at': f.organization.value.trim(),
+            'studies per day': f.volume.value || '(not given)',
+            'pacs in use': f.pacs.value.trim() || '(not given)',
             'found us via': utm.utm_source ? 'QR / link (see utm)' : (f.found.value || '(not given)'),
             'utm source': utm.utm_source || '(none)',
             'utm medium': utm.utm_medium || '(none)',
